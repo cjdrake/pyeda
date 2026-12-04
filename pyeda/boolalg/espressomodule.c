@@ -402,6 +402,10 @@ _espresso(PyObject *self, PyObject *args, PyObject *kwargs)
         PyErr_Format(PyExc_ValueError, "expected noutputs > 0, got: %d", noutputs);
         goto error;
     }
+    if (ninputs > (INT_MAX - noutputs) / 2) {
+        PyErr_Format(PyExc_ValueError, "ninputs too large: %d", ninputs);
+        goto error;
+    }
     if (!(intype & FR_type)) {
         PyErr_SetString(PyExc_ValueError, "expected intype in {f, r, fd, fr, dr, fdr}");
         goto error;
